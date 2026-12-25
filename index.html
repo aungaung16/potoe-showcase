@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POTOE — Artisanal Ridge-Cut Potato Chips | 3D Showcase</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton, Plus Jakarta Sans & Noto Sans Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Myanmar:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        anton: ['"Anton"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Myanmar"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="stage">
+        <div class="floor-glow"></div>
+
+        <!-- Massive Kinetic Background Typography -->
+        <div class="bg-word-wrap">
+            <div id="bg-word" class="word-enter">MALA</div>
+        </div>
+
+        <!-- Floating Ingredient Garnishes Layer (Parallax Depth) -->
+        <div id="garnish-layer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+        <!-- Top Minimal Navigation Bar -->
+        <header class="relative z-30 w-full px-5 sm:px-10 h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-white text-[#111111] font-extrabold text-sm flex items-center justify-center shadow-lg tracking-tight">P</div>
+                <div>
+                    <span class="font-extrabold text-xl sm:text-2xl tracking-[-0.03em] leading-none block">POTOE</span>
+                    <span class="text-[9px] tracking-[0.26em] uppercase text-white/70 font-semibold block mt-0.5">Original Reserve</span>
+                </div>
+            </div>
+
+            <!-- Subtle Center Series Tag -->
+            <div class="hidden md:flex items-center gap-2 glass-pill px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.14em] uppercase text-white/90">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>100% Real Potatoes • Thick Ridge Cut</span>
+            </div>
+
+            <!-- Shopping Bag Trigger -->
+            <button id="open-cart-btn" class="glass-pill flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">ခြင်းတောင်း</span>
+                <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#111111] text-[11px] font-extrabold">0</span>
+            </button>
+        </header>
+
+        <!-- Center Interactive Showcase Area -->
+        <main class="relative z-20 w-full h-[calc(100%-160px)] max-w-7xl mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
+
+            <!-- Left Editorial Product Info (Desktop) -->
+            <div class="hidden lg:flex lg:col-span-4 flex-col items-start space-y-5 pr-4">
+                <div id="info-block-desktop" class="space-y-4 info-anim">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold tracking-[0.16em] uppercase">
+                        <span id="flavor-no-desk">01 / 06</span>
+                        <span class="opacity-50">•</span>
+                        <span id="flavor-tag-desk">SPICY RESERVE</span>
+                    </div>
+                    <h1 id="flavor-title-desk" class="font-anton text-5xl xl:text-6xl tracking-wide leading-[0.98] uppercase drop-shadow-md">
+                        Sichuan Mala
+                    </h1>
+                    <p id="flavor-desc-desk" class="text-sm text-white/85 leading-relaxed max-w-xs">
+                        ရှောင်လင်ငရုတ်သီးနှင့် စီချွမ်မာလာ အစပ်အဟပ်တို့ဖြင့် ရွှေရောင်လှိုင်းတွန့် အာလူးသားစစ်စစ်ကို ပေါင်းစပ်ကြော်လှော်ထားသော အဆင့်မြင့် အစပ်အရသာ။
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <span class="text-xs font-semibold text-white/70 uppercase tracking-wider">Intensity</span>
+                        <div id="intensity-desk" class="flex items-center gap-1.5"></div>
+                    </div>
+                    <div class="pt-3 flex items-center gap-4">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.18em] text-white/60 font-semibold">Price • 110G</p>
+                            <p id="flavor-price-desk" class="text-2xl font-extrabold tracking-tight">2,800 MMK</p>
+                        </div>
+                        <button id="add-btn-desk" class="px-6 py-3.5 rounded-full bg-white text-[#111111] hover:bg-white/90 text-xs sm:text-sm font-extrabold shadow-xl transition-all active:scale-95 flex items-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>ခြင်းထဲထည့်ရန်</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Original Box Image Stage -->
+            <div class="col-span-1 lg:col-span-5 flex flex-col items-center justify-center relative scene-3d">
+                <div id="box-pivot" class="relative flex items-center justify-center">
+                    <div id="box-card" class="box-card">
+                        <div id="box-front-content" class="relative z-10 w-full h-full flex items-center justify-center"></div>
+                    </div>
+                    <!-- Ground Contact Shadow -->
+                    <div class="box-shadow-floor"></div>
+                </div>
+
+                <!-- Mobile/Tablet Compact Info Bar -->
+                <div class="lg:hidden mt-6 text-center space-y-2 max-w-sm">
+                    <h2 id="flavor-title-mob" class="font-anton text-3xl sm:text-4xl uppercase tracking-wide leading-none">Sichuan Mala</h2>
+                    <p id="flavor-desc-mob" class="text-xs sm:text-sm text-white/85 line-clamp-2"></p>
+                    <div class="flex items-center justify-center gap-3 pt-2">
+                        <span id="flavor-price-mob" class="text-lg font-extrabold">2,800 MMK</span>
+                        <button id="add-btn-mob" class="px-5 py-2.5 rounded-full bg-white text-[#111111] text-xs font-extrabold shadow-lg active:scale-95 flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>ခြင်းထဲထည့်ရန်</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Vertical Flavor Selector & Navigation (Desktop) -->
+            <div class="hidden lg:flex lg:col-span-3 flex-col items-end justify-center gap-3 pl-4">
+                <p class="text-[10px] font-bold tracking-[0.24em] uppercase text-white/60 mb-1">Select Flavor</p>
+                <div id="flavor-list-desk" class="flex flex-col items-end gap-2.5 w-full">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Controls Bar -->
+        <footer class="relative z-30 w-full px-5 sm:px-10 h-20 flex items-center justify-between max-w-7xl mx-auto">
+            <!-- Arrow Controls -->
+            <div class="flex items-center gap-2.5">
+                <button id="prev-btn" aria-label="Previous flavor" class="glass-pill w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-90">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <button id="next-btn" aria-label="Next flavor" class="glass-pill w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-90">
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Quick-Jump Dots -->
+            <div id="nav-dots" class="flex items-center gap-2">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Keyboard / Swipe Hint -->
+            <div class="hidden sm:flex items-center gap-2 text-[11px] font-medium text-white/65 tracking-wider">
+                <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20">←</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20">→</span>
+                <span class="ml-1">ပြောင်းကြည့်ရန်</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Slide-Over Shopping Bag Drawer -->
+    <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-[3px] hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#111111] text-white shadow-2xl border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+            <div>
+                <h2 class="text-lg font-extrabold tracking-tight">သင့်ခြင်းတောင်း</h2>
+                <p class="text-xs text-white/55">POTOE Original Reserve Store</p>
+            </div>
+            <button id="close-cart-btn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-3 no-scrollbar"></div>
+
+        <div class="px-6 py-5 border-t border-white/10 bg-[#0B0B0B] space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-white/65 font-medium">စုစုပေါင်း (Subtotal)</span>
+                <span id="cart-subtotal" class="text-xl font-extrabold text-white">0 MMK</span>
+            </div>
+            <button id="checkout-btn" class="w-full py-4 rounded-full bg-white text-[#111111] hover:bg-white/90 text-sm font-extrabold transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                အော်ဒါတင်ရန် (Checkout)
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-white text-[#111111] text-xs font-extrabold shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+        <span id="toast-msg">ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ</span>
+    </div>
+
+    <!-- Data & Application Logic -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
