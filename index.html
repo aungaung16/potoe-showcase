@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>POTOE — Artisanal Ridge-Cut Potato Chips | 3D Showcase</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,7 +25,7 @@
         }
     </script>
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
@@ -41,13 +41,13 @@
         <div id="garnish-layer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
 
         <!-- Top Minimal Navigation Bar -->
-        <header class="relative z-30 w-full px-5 sm:px-10 h-20 flex items-center justify-between">
+        <header class="relative z-30 w-full safe-top px-4 sm:px-10 min-h-[72px] flex items-center justify-between">
             <!-- Brand Wordmark -->
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-white text-[#111111] font-extrabold text-sm flex items-center justify-center shadow-lg tracking-tight">P</div>
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#111111] font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-lg tracking-tight">P</div>
                 <div>
-                    <span class="font-extrabold text-xl sm:text-2xl tracking-[-0.03em] leading-none block">POTOE</span>
-                    <span class="text-[9px] tracking-[0.26em] uppercase text-white/70 font-semibold block mt-0.5">Original Reserve</span>
+                    <span class="font-extrabold text-lg sm:text-2xl tracking-[-0.03em] leading-none block">POTOE</span>
+                    <span class="text-[8px] sm:text-[9px] tracking-[0.24em] uppercase text-white/70 font-semibold block mt-0.5">Original Reserve</span>
                 </div>
             </div>
 
@@ -58,7 +58,7 @@
             </div>
 
             <!-- Shopping Bag Trigger -->
-            <button id="open-cart-btn" class="glass-pill flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
+            <button id="open-cart-btn" class="glass-pill flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                 <span class="hidden sm:inline">ခြင်းတောင်း</span>
                 <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#111111] text-[11px] font-extrabold">0</span>
@@ -66,7 +66,7 @@
         </header>
 
         <!-- Center Interactive Showcase Area -->
-        <main class="relative z-20 w-full h-[calc(100%-160px)] max-w-7xl mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
+        <main class="relative z-20 w-full flex-1 max-w-7xl mx-auto px-4 sm:px-10 py-2 grid grid-cols-1 lg:grid-cols-12 items-center gap-3 sm:gap-4">
 
             <!-- Left Editorial Product Info (Desktop) -->
             <div class="hidden lg:flex lg:col-span-4 flex-col items-start space-y-5 pr-4">
@@ -109,13 +109,23 @@
                     <div class="box-shadow-floor"></div>
                 </div>
 
+                <!-- Mobile Horizontal Flavor Chips -->
+                <div id="flavor-pills-mob" class="lg:hidden mt-3 flex items-center gap-1.5 overflow-x-auto max-w-full px-1 pb-1 no-scrollbar">
+                    <!-- Populated by JS -->
+                </div>
+
                 <!-- Mobile/Tablet Compact Info Bar -->
-                <div class="lg:hidden mt-6 text-center space-y-2 max-w-sm">
-                    <h2 id="flavor-title-mob" class="font-anton text-3xl sm:text-4xl uppercase tracking-wide leading-none">Sichuan Mala</h2>
-                    <p id="flavor-desc-mob" class="text-xs sm:text-sm text-white/85 line-clamp-2"></p>
-                    <div class="flex items-center justify-center gap-3 pt-2">
-                        <span id="flavor-price-mob" class="text-lg font-extrabold">2,800 MMK</span>
-                        <button id="add-btn-mob" class="px-5 py-2.5 rounded-full bg-white text-[#111111] text-xs font-extrabold shadow-lg active:scale-95 flex items-center gap-1.5">
+                <div class="lg:hidden mt-2 text-center space-y-1.5 max-w-md px-2">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold tracking-[0.14em] uppercase">
+                        <span id="flavor-no-mob">01 / 06</span>
+                        <span class="opacity-50">•</span>
+                        <span id="flavor-tag-mob">SPICY RESERVE</span>
+                    </div>
+                    <h2 id="flavor-title-mob" class="font-anton text-[clamp(1.75rem,7vw,2.5rem)] uppercase tracking-wide leading-none">Sichuan Mala</h2>
+                    <p id="flavor-desc-mob" class="text-[11px] sm:text-xs text-white/85 leading-snug line-clamp-2"></p>
+                    <div class="flex items-center justify-center gap-3 pt-1.5">
+                        <span id="flavor-price-mob" class="text-base sm:text-lg font-extrabold">2,800 MMK</span>
+                        <button id="add-btn-mob" class="px-4 py-2 rounded-full bg-white text-[#111111] text-xs font-extrabold shadow-lg active:scale-95 flex items-center gap-1.5">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                             <span>ခြင်းထဲထည့်ရန်</span>
                         </button>
@@ -133,19 +143,19 @@
         </main>
 
         <!-- Bottom Controls Bar -->
-        <footer class="relative z-30 w-full px-5 sm:px-10 h-20 flex items-center justify-between max-w-7xl mx-auto">
+        <footer class="relative z-30 w-full safe-bottom px-4 sm:px-10 min-h-[68px] flex items-center justify-between max-w-7xl mx-auto">
             <!-- Arrow Controls -->
-            <div class="flex items-center gap-2.5">
-                <button id="prev-btn" aria-label="Previous flavor" class="glass-pill w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-90">
-                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            <div class="flex items-center gap-2">
+                <button id="prev-btn" aria-label="Previous flavor" class="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all active:scale-90">
+                    <i data-lucide="arrow-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </button>
-                <button id="next-btn" aria-label="Next flavor" class="glass-pill w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-90">
-                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                <button id="next-btn" aria-label="Next flavor" class="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all active:scale-90">
+                    <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </button>
             </div>
 
             <!-- Quick-Jump Dots -->
-            <div id="nav-dots" class="flex items-center gap-2">
+            <div id="nav-dots" class="flex items-center gap-1.5 sm:gap-2">
                 <!-- Populated by JS -->
             </div>
 
@@ -160,8 +170,8 @@
 
     <!-- Slide-Over Shopping Bag Drawer -->
     <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-[3px] hidden"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#111111] text-white shadow-2xl border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-dvh w-full max-w-md bg-[#111111] text-white shadow-2xl border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between safe-top">
             <div>
                 <h2 class="text-lg font-extrabold tracking-tight">သင့်ခြင်းတောင်း</h2>
                 <p class="text-xs text-white/55">POTOE Original Reserve Store</p>
@@ -173,7 +183,7 @@
 
         <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-3 no-scrollbar"></div>
 
-        <div class="px-6 py-5 border-t border-white/10 bg-[#0B0B0B] space-y-4">
+        <div class="px-6 py-5 border-t border-white/10 bg-[#0B0B0B] space-y-4 safe-bottom">
             <div class="flex items-center justify-between">
                 <span class="text-sm text-white/65 font-medium">စုစုပေါင်း (Subtotal)</span>
                 <span id="cart-subtotal" class="text-xl font-extrabold text-white">0 MMK</span>
@@ -185,13 +195,13 @@
     </aside>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-white text-[#111111] text-xs font-extrabold shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-white text-[#111111] text-xs font-extrabold shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap">
         <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
         <span id="toast-msg">ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ</span>
     </div>
 
     <!-- Data & Application Logic -->
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+    <script src="./data.js"></script>
+    <script src="./script.js"></script>
 </body>
 </html>
