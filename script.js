@@ -58,6 +58,18 @@ function renderRightList() {
     `).join('');
 }
 
+function renderMobilePills() {
+    const el = document.getElementById('flavor-pills-mob');
+    if (!el) return;
+    el.innerHTML = flavors.map((f, i) => `
+        <button onclick="goToFlavor(${i})" class="shrink-0 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all ${
+            i === currentIndex
+                ? 'bg-white text-[#111111] shadow'
+                : 'bg-white/12 text-white/80 border border-white/20'
+        }">${f.no} ${f.name.split(' ')[0]}</button>
+    `).join('');
+}
+
 function renderDots() {
     document.getElementById('nav-dots').innerHTML = flavors.map((_, i) => `
         <button onclick="goToFlavor(${i})" aria-label="Go to flavor ${i + 1}" class="h-1.5 rounded-full transition-all duration-300 ${
@@ -81,6 +93,8 @@ function applyFlavor(index) {
     document.getElementById('intensity-desk').innerHTML = renderIntensity(f.intensity);
 
     // Mobile info
+    document.getElementById('flavor-no-mob').textContent = `${f.no} / 06`;
+    document.getElementById('flavor-tag-mob').textContent = f.tag;
     document.getElementById('flavor-title-mob').textContent = f.name;
     document.getElementById('flavor-desc-mob').textContent = f.desc;
     document.getElementById('flavor-price-mob').textContent = formatMMK(f.price);
@@ -93,6 +107,7 @@ function applyFlavor(index) {
 
     renderGarnishes(f);
     renderRightList();
+    renderMobilePills();
     renderDots();
 }
 
