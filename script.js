@@ -274,3 +274,35 @@ document.getElementById('checkout-btn').addEventListener('click', () => {
 applyFlavor(0);
 updateCartUI();
 lucide.createIcons();
+
+// Full-Screen PotOe Logo Splash Preloader Dismiss
+(function initPreloader() {
+    const preloader = document.getElementById('preloader');
+    if (!preloader) return;
+
+    const displayMs = 1000;
+    const startTime = Date.now();
+    let dismissed = false;
+
+    function hidePreloader() {
+        if (dismissed) return;
+        dismissed = true;
+        const elapsed = Date.now() - startTime;
+        const wait = Math.max(0, displayMs - elapsed);
+
+        setTimeout(() => {
+            preloader.classList.add('is-done');
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                preloader.remove();
+            }, 480);
+        }, wait);
+    }
+
+    if (document.readyState === 'complete') {
+        hidePreloader();
+    } else {
+        window.addEventListener('load', hidePreloader, { once: true });
+        setTimeout(hidePreloader, 1900);
+    }
+})();
