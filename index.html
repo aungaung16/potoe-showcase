@@ -21,7 +21,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="./style.css?v=8">
+    <link rel="stylesheet" href="./style.css?v=11">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
         <div class="preloader-glow"></div>
         <div class="preloader-content">
             <img
-                src="./assets/Logo.png"
+                src="./assets/Logo.png?v=11"
                 alt="PotOe — Crispy, Clean & Green"
                 class="preloader-logo-img"
                 draggable="false"
@@ -53,7 +53,7 @@
         <header class="relative z-30 w-full safe-top px-4 sm:px-10 min-h-[76px] flex items-center justify-between">
             <div class="flex items-center">
                 <img
-                    src="./assets/Logo.png"
+                    src="./assets/Logo.png?v=11"
                     alt="PotOe"
                     class="h-12 sm:h-16 md:h-[72px] w-auto max-w-[210px] object-contain header-logo-cutout"
                     draggable="false"
@@ -187,8 +187,12 @@
         <span id="toast-msg">ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ</span>
     </div>
 
-    <script src="./data.js?v=8"></script>
-    <script src="./script.js?v=8"></script>
+    <script src="./data.js?v=11"></script>
+    <script src="./script.js?v=11"></script>
 </body>
 </html>
-```[cite: 13, 14, 15]
+```[cite: 15, 19]
+
+### နောက်ထပ် စစ်ရမယ့် ၂ ချက်
+* GitHub repo ထဲက `assets/` folder ထဲမှာ `Logo.png` တကယ်ရှိနေပြီး `assets/assets/` ထပ်မဝင်နေဘူးဆိုရင်[cite: 19] **Actions** tab မှာ build အစိမ်းရောင် ပြီးသွားမှ incognito/private tab နဲ့ ဖွင့်ပါ။
+* အကယ်၍ `Logo.png` ကို ဖွင့်ကြည့်တဲ့အခါ dark header ပေါ်မှာ `mix-blend-mode: screen` ကြောင့် မှိန်နေသေးရင် `style_3.css` ထဲက `.header-logo-cutout` မှာ `mix-blend-mode: normal;` ပြောင်းသုံးကြည့်ပါ[cite: 16]။
