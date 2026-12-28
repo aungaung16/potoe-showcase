@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>POTOE — Artisanal Ridge-Cut Potato Chips | 3D Showcase</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Anton, Plus Jakarta Sans & Noto Sans Myanmar -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Myanmar:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
@@ -24,40 +21,50 @@
             }
         }
     </script>
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=8">
 </head>
 <body>
+
+    <!-- Full-Screen PotOe Logo Intro Splash -->
+    <div id="preloader" aria-hidden="true">
+        <div class="preloader-bg-word">POTOE</div>
+        <div class="preloader-glow"></div>
+        <div class="preloader-content">
+            <img
+                src="./assets/logo.png"
+                alt="PotOe — Crispy, Clean & Green"
+                class="preloader-logo-img"
+                draggable="false"
+            />
+            <div class="preloader-sub">CRISPY, CLEAN &amp; GREEN</div>
+            <div class="preloader-line"><span></span></div>
+        </div>
+    </div>
 
     <div id="stage">
         <div class="floor-glow"></div>
 
-        <!-- Massive Kinetic Background Typography -->
         <div class="bg-word-wrap">
             <div id="bg-word" class="word-enter">MALA</div>
         </div>
 
-        <!-- Floating Ingredient Garnishes Layer (Parallax Depth) -->
         <div id="garnish-layer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
 
-        <!-- Top Minimal Navigation Bar -->
-        <header class="relative z-30 w-full safe-top px-4 sm:px-10 min-h-[72px] flex items-center justify-between">
-            <!-- Brand Wordmark -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#111111] font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-lg tracking-tight">P</div>
-                <div>
-                    <span class="font-extrabold text-lg sm:text-2xl tracking-[-0.03em] leading-none block">POTOE</span>
-                    <span class="text-[8px] sm:text-[9px] tracking-[0.24em] uppercase text-white/70 font-semibold block mt-0.5">Original Reserve</span>
-                </div>
+        <header class="relative z-30 w-full safe-top px-4 sm:px-10 min-h-[76px] flex items-center justify-between">
+            <div class="flex items-center">
+                <img
+                    src="./assets/logo.png"
+                    alt="PotOe"
+                    class="h-12 sm:h-16 md:h-[72px] w-auto max-w-[210px] object-contain header-logo-cutout"
+                    draggable="false"
+                />
             </div>
 
-            <!-- Subtle Center Series Tag -->
             <div class="hidden md:flex items-center gap-2 glass-pill px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.14em] uppercase text-white/90">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 <span>100% Real Potatoes • Thick Ridge Cut</span>
             </div>
 
-            <!-- Shopping Bag Trigger -->
             <button id="open-cart-btn" class="glass-pill flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold text-white transition-all active:scale-95">
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                 <span class="hidden sm:inline">ခြင်းတောင်း</span>
@@ -65,10 +72,7 @@
             </button>
         </header>
 
-        <!-- Center Interactive Showcase Area -->
         <main class="relative z-20 w-full flex-1 max-w-7xl mx-auto px-4 sm:px-10 py-2 grid grid-cols-1 lg:grid-cols-12 items-center gap-3 sm:gap-4">
-
-            <!-- Left Editorial Product Info (Desktop) -->
             <div class="hidden lg:flex lg:col-span-4 flex-col items-start space-y-5 pr-4">
                 <div id="info-block-desktop" class="space-y-4 info-anim">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold tracking-[0.16em] uppercase">
@@ -99,22 +103,16 @@
                 </div>
             </div>
 
-            <!-- Center Original Box Image Stage -->
             <div class="col-span-1 lg:col-span-5 flex flex-col items-center justify-center relative scene-3d">
                 <div id="box-pivot" class="relative flex items-center justify-center">
                     <div id="box-card" class="box-card">
                         <div id="box-front-content" class="relative z-10 w-full h-full flex items-center justify-center"></div>
                     </div>
-                    <!-- Ground Contact Shadow -->
                     <div class="box-shadow-floor"></div>
                 </div>
 
-                <!-- Mobile Horizontal Flavor Chips -->
-                <div id="flavor-pills-mob" class="lg:hidden mt-3 flex items-center gap-1.5 overflow-x-auto max-w-full px-1 pb-1 no-scrollbar">
-                    <!-- Populated by JS -->
-                </div>
+                <div id="flavor-pills-mob" class="lg:hidden mt-3 flex items-center gap-1.5 overflow-x-auto max-w-full px-1 pb-1 no-scrollbar"></div>
 
-                <!-- Mobile/Tablet Compact Info Bar -->
                 <div class="lg:hidden mt-2 text-center space-y-1.5 max-w-md px-2">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold tracking-[0.14em] uppercase">
                         <span id="flavor-no-mob">01 / 06</span>
@@ -133,18 +131,13 @@
                 </div>
             </div>
 
-            <!-- Right Vertical Flavor Selector & Navigation (Desktop) -->
             <div class="hidden lg:flex lg:col-span-3 flex-col items-end justify-center gap-3 pl-4">
                 <p class="text-[10px] font-bold tracking-[0.24em] uppercase text-white/60 mb-1">Select Flavor</p>
-                <div id="flavor-list-desk" class="flex flex-col items-end gap-2.5 w-full">
-                    <!-- Populated by JS -->
-                </div>
+                <div id="flavor-list-desk" class="flex flex-col items-end gap-2.5 w-full"></div>
             </div>
         </main>
 
-        <!-- Bottom Controls Bar -->
         <footer class="relative z-30 w-full safe-bottom px-4 sm:px-10 min-h-[68px] flex items-center justify-between max-w-7xl mx-auto">
-            <!-- Arrow Controls -->
             <div class="flex items-center gap-2">
                 <button id="prev-btn" aria-label="Previous flavor" class="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all active:scale-90">
                     <i data-lucide="arrow-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
@@ -154,12 +147,8 @@
                 </button>
             </div>
 
-            <!-- Quick-Jump Dots -->
-            <div id="nav-dots" class="flex items-center gap-1.5 sm:gap-2">
-                <!-- Populated by JS -->
-            </div>
+            <div id="nav-dots" class="flex items-center gap-1.5 sm:gap-2"></div>
 
-            <!-- Keyboard / Swipe Hint -->
             <div class="hidden sm:flex items-center gap-2 text-[11px] font-medium text-white/65 tracking-wider">
                 <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20">←</span>
                 <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20">→</span>
@@ -168,7 +157,6 @@
         </footer>
     </div>
 
-    <!-- Slide-Over Shopping Bag Drawer -->
     <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-[3px] hidden"></div>
     <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-dvh w-full max-w-md bg-[#111111] text-white shadow-2xl border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col">
         <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between safe-top">
@@ -194,14 +182,13 @@
         </div>
     </aside>
 
-    <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-white text-[#111111] text-xs font-extrabold shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap">
         <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
         <span id="toast-msg">ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ</span>
     </div>
 
-    <!-- Data & Application Logic -->
-    <script src="./data.js"></script>
-    <script src="./script.js"></script>
+    <script src="./data.js?v=8"></script>
+    <script src="./script.js?v=8"></script>
 </body>
 </html>
+```[cite: 13, 14, 15]
